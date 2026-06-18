@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیمان پارس | پیشرو در تولید سیمان و مصالح ساختمانی</title>
+    <meta name="description" content="بیش از ۲۰ سال تجربه در تولید و تامین انواع سیمان برای پروژه‌های عمرانی، صنعتی و ساختمانی">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    
+    <style>
+/* ============================================
+   PARS CEMENT - PREMIUM INDUSTRIAL DESIGN
+   ============================================ */
+
+:root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --bg-3: #1a1a1a;
+    --bg-card: #151515;
+    --charcoal: #2a2a2a;
+    --charcoal-light: #3a3a3a;
+    --text: #ffffff;
+    --text-dim: #a0a0a0;
+    --text-muted: #707070;
+    --accent: #ff6b1a;
+    --accent-dark: #cc5510;
+    --accent-glow: rgba(255, 107, 26, 0.4);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-light: rgba(255, 255, 255, 0.15);
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --ease: cubic-bezier(0.7, 0, 0.3, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --container: 1400px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    direction: rtl;
+    cursor: none;
+}
+
+@media (max-width: 968px) {
+    body { cursor: auto; }
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* ============= LOADER ============= */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s, visibility 0.8s;
+}
+
+.loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.loader-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.loader-text-en {
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+.loader-text-fa {
+    font-size: 18px;
+    color: var(--text-dim);
+    letter-spacing: 0.3em;
+}
+
+@keyframes textPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.loader-progress-wrapper {
+    width: 240px;
+    height: 2px;
+    background: var(--charcoal);
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.loader-progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #ffaa55);
+    transition: width 0.3s;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.loader-percent {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    font-weight: 500;
+}
+
+.loader-particles {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, var(--accent), transparent),
+        radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 50%, var(--accent), transparent),
+        radial-gradient(2px 2px at 80% 20%, #fff, transparent);
+    opacity: 0.4;
+    animation: particlesFloat 20s linear infinite;
+}
+
+@keyframes particlesFloat {
+    from { background-position: 0 0; }
+    to { background-position: 100px 100px; }
+}
+
+/* ============= CUSTOM CURSOR ============= */
+.cursor, .cursor-follower {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.15s ease-out;
+    mix-blend-mode: difference;
+}
+
+.cursor {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+}
+
+.cursor-follower {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--accent);
+    transform: translate(-50%, -50%);
+    transition: transform 0.5s ease-out, width 0.3s, height 0.3s;
+}
+
+.cursor-follower.active {
+    width: 80px;
+    height: 80px;
+    background: var(--accent-glow);
+    border-color: transparent;
+}
+
+@media (max-width: 968px) {
+    .cursor, .cursor-follower { display: none; }
+}
+
+/* ============= SCROLL PROGRESS ============= */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), #ffaa55);
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* ============= NAVIGATION ============= */
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+    padding: 24px 0;
+    transition: all 0.4s var(--ease);
+}
+
+.navbar.scrolled {
+    padding: 16px 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.logo-sub {
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    font-weight: 600;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 4px;
+}
+
+.nav-link {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dim);
+    transition: all 0.3s;
+    position: relative;
+    border-radius: 4px;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    right: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: all 0.3s;
+    transform: translateX(50%);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text);
+}
+
+.nav-link:hover::before, .nav-link.active::before {
+    width: 20px;
+}
+
+.nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.3s;
+    border: 1px solid var(--accent);
+}
+
+.nav-cta:hover {
+    background: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    width: 30px;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+    transition: all 0.3s;
+}
+
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+@media (max-width: 1100px) {
+    .nav-menu {
+        position: fixed;
+        top: 80px;
+        right: 0;
+        left: 0;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 30px;
+        gap: 20px;
+        transform: translateY(-150%);
+        transition: transform 0.4s;
+        border-bottom: 1px solid var(--border);
+    }
+    .nav-menu.active { transform: translateY(0); }
+    .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+}
+
+/* ============= HERO ============= */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 120px 0 80px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-video-sim {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.industrial-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.scene-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.layer-sky {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a0f08 50%, #2a1810 100%);
+}
+
+.layer-factory {
+    bottom: 0;
+    top: auto;
+    height: 100%;
+}
+
+.factory-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.layer-smoke {
+    background: radial-gradient(ellipse at center, rgba(255, 107, 26, 0.15) 0%, transparent 60%);
+    filter: blur(40px);
+    opacity: 0.6;
+}
+
+.smoke-1 {
+    top: 10%;
+    left: 15%;
+    width: 30%;
+    height: 50%;
+    animation: smokeFloat 15s ease-in-out infinite;
+}
+
+.smoke-2 {
+    top: 5%;
+    left: 50%;
+    width: 35%;
+    height: 60%;
+    animation: smokeFloat 18s ease-in-out infinite 2s;
+}
+
+.smoke-3 {
+    top: 15%;
+    left: 75%;
+    width: 25%;
+    height: 45%;
+    animation: smokeFloat 20s ease-in-out infinite 4s;
+}
+
+@keyframes smokeFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    50% { transform: translate(20px, -30px) scale(1.1); opacity: 0.7; }
+}
+
+.layer-particles {
+    background-image: 
+        radial-gradient(1px 1px at 20% 30%, var(--accent), transparent),
+        radial-gradient(1px 1px at 60% 70%, rgba(255,107,26,0.6), transparent),
+        radial-gradient(1px 1px at 50% 50%, var(--accent), transparent),
+        radial-gradient(2px 2px at 80% 20%, rgba(255,107,26,0.4), transparent),
+        radial-gradient(1px 1px at 30% 80%, var(--accent), transparent);
+    background-size: 250px 250px;
+    opacity: 0.5;
+    animation: particlesRise 25s linear infinite;
+}
+
+@keyframes particlesRise {
+    from { background-position: 0 0; }
+    to { background-position: 0 -250px; }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(180deg, rgba(10,10,10,0.5) 0%, transparent 30%, transparent 60%, rgba(10,10,10,0.9) 100%),
+        linear-gradient(90deg, rgba(10,10,10,0.7) 0%, transparent 50%);
+    z-index: 2;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+    z-index: 3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+.hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.tagline-line {
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.tagline-text {
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    font-size: clamp(48px, 7vw, 110px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+}
+
+.title-line {
+    display: block;
+    overflow: hidden;
+}
+
+.title-word {
+    display: inline-block;
+    transform: translateY(110%);
+}
+
+.title-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #ffaa55 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+}
+
+.hero-subtitle {
+    font-size: clamp(16px, 1.4vw, 20px);
+    color: var(--text-dim);
+    max-width: 620px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 100px;
+    flex-wrap: wrap;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all 0.4s var(--ease);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: translateY(100%);
+    transition: transform 0.4s var(--ease);
+    z-index: 0;
+}
+
+.btn-primary:hover::before { transform: translateY(0); }
+.btn-primary:hover { color: var(--accent); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-light);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+.btn-text, .btn-icon { position: relative; z-index: 1; }
+
+.btn-icon {
+    transition: transform 0.3s;
+}
+
+.btn:hover .btn-icon { transform: translateX(-4px); }
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-item {
+    flex: 1;
+    min-width: 130px;
+    padding: 0 24px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.stat-item:first-child { padding-right: 0; }
+
+.stat-number {
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.stat-plus {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 900;
+    color: var(--accent);
+    vertical-align: top;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 50px;
+    background: var(--border);
+}
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    z-index: 10;
+}
+
+.hero-scroll-indicator span {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, var(--accent));
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    width: 100%;
+    height: 30px;
+    background: var(--accent);
+    animation: scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+    0% { top: -30px; }
+    100% { top: 100%; }
+}
+
+.hero-side-info {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    z-index: 10;
+}
+
+.side-info-item {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+}
+
+.side-info-label {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .hero-side-info { display: none; }
+    .stat-divider { display: none; }
+    .stat-item { min-width: 45%; padding: 16px !important; }
+}
+
+/* ============= SECTION COMMONS ============= */
+section {
+    padding: 140px 0;
+    position: relative;
+}
+
+.section-header {
+    margin-bottom: 80px;
+    max-width: 800px;
+}
+
+.section-number {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(40px, 5vw, 80px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+}
+
+.title-block {
+    display: block;
+    overflow: hidden;
+}
+
+.section-desc {
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+/* ============= ABOUT ============= */
+.about {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+.about-visual {
+    position: relative;
+    height: 600px;
+}
+
+.about-image-wrapper {
+    position: relative;
+    height: 100%;
+}
+
+.about-image-main, .about-image-secondary {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.about-image-main {
+    width: 75%;
+    height: 80%;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.about-image-secondary {
+    width: 55%;
+    height: 50%;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    border: 8px solid var(--bg-2);
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-factory-1 {
+    background: 
+        linear-gradient(135deg, rgba(255,107,26,0.2), transparent 60%),
+        linear-gradient(45deg, var(--charcoal) 0%, var(--bg-3) 100%);
+}
+
+.image-factory-1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0, transparent 40px, rgba(255,107,26,0.1) 40px, rgba(255,107,26,0.1) 41px),
+        repeating-linear-gradient(0deg, transparent 0, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 41px);
+}
+
+.image-factory-1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(180deg, transparent, var(--bg) 90%);
+}
+
+.image-factory-2 {
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(255,107,26,0.3), transparent 50%),
+        linear-gradient(225deg, var(--charcoal-light) 0%, var(--bg-3) 100%);
+}
+
+.image-factory-2::before {
+    content: '';
+    position: absolute;
+    inset: 20%;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.placeholder-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--text);
+}
+
+.placeholder-content i {
+    font-size: 60px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 20px var(--accent-glow));
+}
+
+.placeholder-content span {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+}
+
+.about-badge {
+    position: absolute;
+    top: 20%;
+    left: -30px;
+    z-index: 3;
+}
+
+.badge-circle {
+    width: 130px;
+    height: 130px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 20px 60px var(--accent-glow);
+    animation: badgeRotate 20s linear infinite;
+}
+
+@keyframes badgeRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.badge-year {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.badge-text {
+    font-size: 11px;
+    margin-top: 4px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+}
+
+.about-content { padding: 20px 0; }
+
+.about-lead {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    color: var(--text);
+}
+
+.about-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.feature-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 1px solid rgba(255, 107, 26, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.feature-content h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.feature-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Timeline */
+.timeline-wrapper {
+    margin-top: 80px;
+}
+
+.timeline-title {
+    font-size: 36px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 40px 0;
+    flex-wrap: wrap;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 70px;
+    right: 5%;
+    left: 5%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.timeline-item {
+    flex: 1;
+    min-width: 180px;
+    position: relative;
+    text-align: center;
+}
+
+.timeline-dot {
+    width: 20px;
+    height: 20px;
+    background: var(--bg-2);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    transform: scale(1.3);
+}
+
+.timeline-year {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+}
+
+.timeline-content h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.timeline-content p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 968px) {
+    .about-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-visual { height: 500px; }
+    .about-features { grid-template-columns: 1fr; }
+    .timeline { flex-direction: column; }
+    .timeline-line { display: none; }
+}
+
+/* ============= PRODUCTS ============= */
+.products {
+    background: var(--bg);
+    position: relative;
+}
+
+.products::before {
+    content: 'PRODUCTS';
+    position: absolute;
+    top: 50px;
+    left: -20px;
+    font-size: 240px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+}
+
+.products-filter {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-dim);
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.5s var(--ease);
+    position: relative;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,107,26,0.1);
+}
+
+.product-image {
+    height: 200px;
+    background: var(--bg-3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(135deg, rgba(255,107,26,0.1) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent 0, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 11px);
+    transition: opacity 0.3s;
+}
+
+.product-card:hover .product-image::before {
+    background: 
+        linear-gradient(135deg, rgba(255,107,26,0.25) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent 0, transparent 10px, rgba(255,107,26,0.05) 10px, rgba(255,107,26,0.05) 11px);
+}
+
+.product-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 1px solid rgba(255, 107, 26, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 36px;
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s;
+}
+
+.product-card:hover .product-icon-wrapper {
+    transform: rotate(360deg) scale(1.1);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    z-index: 3;
+}
+
+.product-info {
+    padding: 24px;
+}
+
+.product-type {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.product-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.product-card:hover .product-info h3 {
+    color: var(--accent);
+}
+
+.product-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    height: 60px;
+    overflow: hidden;
+}
+
+.product-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.product-action a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s;
+}
+
+.product-action a:hover { color: var(--accent); gap: 10px; }
+
+.product-strength {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.strength-dots { display: flex; gap: 2px; }
+.strength-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--charcoal-light);
+}
+.strength-dot.active { background: var(--accent); }
+
+/* ============= PROJECTS ============= */
+.projects {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    position: relative;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    grid-auto-rows: 380px;
+}
+
+.project-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    transition: all 0.5s var(--ease);
+}
+
+.project-card.project-large {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+}
+
+.project-image {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.project-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--charcoal);
+    transition: transform 0.6s var(--ease);
+}
+
+.project-card:hover .project-placeholder {
+    transform: scale(1.08);
+}
+
+.project-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.project-info {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    padding: 32px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,10,10,0.95) 60%);
+    z-index: 2;
+    transform: translateY(20px);
+    transition: transform 0.4s var(--ease);
+}
+
+.project-card:hover .project-info {
+    transform: translateY(0);
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    letter-spacing: 0.1em;
+}
+
+.project-info h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+.project-info p {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    line-height: 1.6;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.4s var(--ease);
+}
+
+.project-card:hover .project-info p {
+    opacity: 1;
+    max-height: 100px;
+}
+
+.project-meta {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.project-meta span { display: flex; align-items: center; gap: 6px; }
+.project-meta i { color: var(--accent); }
+
+@media (max-width: 968px) {
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.project-large { grid-column: span 1; }
+}
+
+/* ============= FACTORY ============= */
+.factory {
+    background: var(--bg-2);
+    position: relative;
+    overflow: hidden;
+}
+
+.factory-bg-effect {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(255,107,26,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.process-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    position: relative;
+    margin-bottom: 100px;
+}
+
+.process-track {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    left: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+.process-step {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px 30px;
+    position: relative;
+    transition: all 0.5s var(--ease);
+    overflow: hidden;
+}
+
+.process-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.6s var(--ease);
+}
+
+.process-step:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    background: var(--bg-3);
+}
+
+.process-step:hover::before { width: 100%; }
+
+.step-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 1px solid rgba(255, 107, 26, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 28px;
+    margin-bottom: 24px;
+    transition: all 0.4s;
+}
+
+.process-step:hover .step-icon {
+    background: var(--accent);
+    color: #fff;
+    transform: rotate(-10deg) scale(1.1);
+}
+
+.step-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 60px;
+    font-weight: 900;
+    color: var(--text);
+    opacity: 0.05;
+    line-height: 1;
+}
+
+.process-step h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.process-step p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.factory-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 60px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.factory-stats::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,107,26,0.05), transparent 50%);
+    pointer-events: none;
+}
+
+.factory-stat {
+    text-align: center;
+    position: relative;
+}
+
+.factory-stat:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 0;
+    height: 60%;
+    width: 1px;
+    background: var(--border);
+}
+
+.factory-stat-value {
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.factory-stat-suffix {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent);
+    vertical-align: top;
+}
+
+.factory-stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+@media (max-width: 968px) {
+    .process-timeline { grid-template-columns: 1fr; }
+    .process-track { display: none; }
+    .factory-stats { grid-template-columns: repeat(2, 1fr); padding: 30px; }
+    .factory-stat:not(:last-child)::after { display: none; }
+    .factory-stat-value { font-size: 40px; }
+}
+
+/* ============= CERTIFICATES ============= */
+.certificates {
+    background: var(--bg);
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.cert-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.5s var(--ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.cert-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, var(--accent), transparent 30%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    animation: glowRotate 4s linear infinite;
+}
+
+@keyframes glowRotate {
+    to { transform: rotate(360deg); }
+}
+
+.cert-card::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--bg-card);
+    border-radius: 7px;
+    z-index: 1;
+}
+
+.cert-card:hover .cert-glow { opacity: 0.4; }
+.cert-card:hover { transform: translateY(-8px); }
+
+.cert-icon, .cert-card h3, .cert-card p, .cert-year {
+    position: relative;
+    z-index: 2;
+}
+
+.cert-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 2px solid rgba(255, 107, 26, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 36px;
+    margin: 0 auto 24px;
+    transition: all 0.4s;
+}
+
+.cert-card:hover .cert-icon {
+    background: var(--accent);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.cert-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.cert-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.cert-year {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(255, 107, 26, 0.1);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+}
+
+@media (max-width: 968px) {
+    .certificates-grid { grid-template-columns: 1fr; }
+}
+
+/* ============= TESTIMONIALS ============= */
+.testimonials {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonials-slider {
+    position: relative;
+    height: 400px;
+    margin-bottom: 40px;
+}
+
+.testimonial-card {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 60px;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: all 0.6s var(--ease);
+    pointer-events: none;
+}
+
+.testimonial-card.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+.testimonial-quote {
+    font-size: 120px;
+    color: var(--accent);
+    line-height: 0.5;
+    margin-bottom: 20px;
+    opacity: 0.3;
+    font-family: serif;
+}
+
+.testimonial-text {
+    font-size: 20px;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #ffaa55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.author-info h4 {
+    font-size: 17px;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.author-info span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.testimonials-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.testimonial-btn {
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    color: var(--text);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.testimonial-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.testimonial-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.testimonial-dot {
+    width: 30px;
+    height: 3px;
+    background: var(--charcoal-light);
+    border-radius: 2px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.testimonial-dot.active {
+    background: var(--accent);
+    width: 50px;
+}
+
+@media (max-width: 768px) {
+    .testimonials-slider { height: 480px; }
+    .testimonial-card { padding: 40px 24px; }
+    .testimonial-text { font-size: 16px; }
+}
+
+/* ============= CONTACT ============= */
+.contact {
+    background: var(--bg);
+    position: relative;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+.contact-desc {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 500px;
+}
+
+.contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.contact-item:hover {
+    border-color: var(--accent);
+    transform: translateX(-6px);
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 107, 26, 0.1);
+    border: 1px solid rgba(255, 107, 26, 0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.contact-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.contact-value {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.contact-form-wrapper {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,107,26,0.15), transparent 70%);
+    pointer-events: none;
+}
+
+.contact-form h3 {
+    font-size: 28px;
+    margin-bottom: 32px;
+    font-weight: 800;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 16px 0 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    resize: none;
+    transition: border-color 0.3s;
+}
+
+.form-group label {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    color: var(--text-muted);
+    font-size: 15px;
+    pointer-events: none;
+    transition: all 0.3s var(--ease);
+}
+
+.form-group input:focus + label,
+.form-group input:valid + label,
+.form-group textarea:focus + label,
+.form-group textarea:valid + label {
+    top: -12px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+.form-line {
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: all 0.4s var(--ease);
+    transform: translateX(50%);
+}
+
+.form-group input:focus ~ .form-line,
+.form-group textarea:focus ~ .form-line {
+    width: 100%;
+}
+
+.form-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+@media (max-width: 968px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+    .contact-form-wrapper { padding: 30px; }
+}
+
+/* ============= FOOTER ============= */
+.footer {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    padding: 80px 0 30px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid var(--border);
+}
+
+.footer-brand .nav-logo { margin-bottom: 20px; }
+
+.footer-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 380px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: translateY(-4px);
+}
+
+.footer-col h4 {
+    font-size: 16px;
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul a {
+    color: var(--text-dim);
+    font-size: 14px;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-col ul a:hover {
+    color: var(--accent);
+    padding-right: 8px;
+}
+
+.footer-contact li {
+    color: var(--text-dim);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact i {
+    color: var(--accent);
+    width: 16px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 968px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+
+@media (max-width: 560px) {
+    .footer-top { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .section-header { margin-bottom: 50px; }
+    .hero { padding-top: 100px; }
+}
+
+/* ============= REVEAL ANIMATIONS ============= */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s var(--ease-out);
+}
+
+.reveal-up.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s var(--ease-out);
+}
+
+.reveal-stagger.revealed > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.05s; }
+.reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.10s; }
+.reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.15s; }
+.reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.20s; }
+.reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.25s; }
+.reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.30s; }
+.reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.35s; }
+.reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.40s; }
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--charcoal-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+</style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                <span class="loader-text-en">PARS</span>
+                <span class="loader-text-fa">سیمان پارس</span>
+            </div>
+            <div class="loader-progress-wrapper">
+                <div class="loader-progress" id="loaderProgress"></div>
+            </div>
+            <div class="loader-percent" id="loaderPercent">0%</div>
+        </div>
+        <div class="loader-particles"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursorFollower"></div>
+
+    <!-- Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <path d="M20 2L36 11V29L20 38L4 29V11L20 2Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M20 12L28 17V25L20 30L12 25V17L20 12Z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">سیمان پارس</span>
+                    <span class="logo-sub">PARS CEMENT</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">خانه</a></li>
+                <li><a href="#about" class="nav-link">درباره ما</a></li>
+                <li><a href="#products" class="nav-link">محصولات</a></li>
+                <li><a href="#projects" class="nav-link">پروژه‌ها</a></li>
+                <li><a href="#factory" class="nav-link">کارخانه</a></li>
+                <li><a href="#certificates" class="nav-link">گواهینامه‌ها</a></li>
+                <li><a href="#contact" class="nav-link">تماس</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">
+                <span>درخواست مشاوره</span>
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="منو">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-video-sim">
+                <div class="industrial-scene">
+                    <div class="scene-layer layer-sky"></div>
+                    <div class="scene-layer layer-smoke smoke-1"></div>
+                    <div class="scene-layer layer-smoke smoke-2"></div>
+                    <div class="scene-layer layer-smoke smoke-3"></div>
+                    <div class="scene-layer layer-factory">
+                        <svg viewBox="0 0 1920 800" preserveAspectRatio="xMidYMax slice" class="factory-svg">
+                            <!-- Sky gradient -->
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#0a0a0a"/>
+                                    <stop offset="40%" stop-color="#1a1a1a"/>
+                                    <stop offset="100%" stop-color="#2a1810"/>
+                                </linearGradient>
+                                <linearGradient id="orangeGlow" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#ff6b1a" stop-opacity="0"/>
+                                </linearGradient>
+                                <linearGradient id="metalGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#3a3a3a"/>
+                                    <stop offset="100%" stop-color="#1a1a1a"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="1920" height="800" fill="url(#skyGrad)"/>
+                            
+                            <!-- Orange glow from furnace -->
+                            <ellipse cx="960" cy="650" rx="800" ry="200" fill="url(#orangeGlow)"/>
+                            
+                            <!-- Background mountains -->
+                            <polygon points="0,500 200,400 400,450 600,380 800,420 1000,360 1200,400 1400,370 1600,420 1920,400 1920,800 0,800" fill="#1a1a1a" opacity="0.6"/>
+                            
+                            <!-- Factory silhouettes -->
+                            <g fill="url(#metalGrad)">
+                                <!-- Main factory building -->
+                                <rect x="200" y="450" width="400" height="350"/>
+                                <!-- Chimneys -->
+                                <rect x="250" y="200" width="40" height="600"/>
+                                <rect x="320" y="150" width="50" height="650"/>
+                                <rect x="400" y="180" width="45" height="620"/>
+                                
+                                <!-- Silos -->
+                                <rect x="700" y="350" width="80" height="450" rx="40"/>
+                                <rect x="800" y="320" width="90" height="480" rx="45"/>
+                                <rect x="910" y:="350" width="80" height="450" rx="40"/>
+                                <rect x="910" y="350" width="80" height="450" rx="40"/>
+                                
+                                <!-- Conveyor structure -->
+                                <polygon points="600,500 1100,400 1100,420 600,520"/>
+                                
+                                <!-- Right buildings -->
+                                <rect x="1050" y="500" width="300" height="300"/>
+                                <rect x="1400" y="450" width="200" height="350"/>
+                                <rect x="1650" y="480" width="180" height="320"/>
+                                
+                                <!-- Right chimneys -->
+                                <rect x="1450" y="200" width="40" height="600"/>
+                                <rect x="1530" y="250" width="35" height="550"/>
+                            </g>
+                            
+                            <!-- Windows with orange glow -->
+                            <g fill="#ff6b1a" opacity="0.7">
+                                <rect x="230" y="500" width="20" height="20"/>
+                                <rect x="270" y="500" width="20" height="20"/>
+                                <rect x="310" y="500" width="20" height="20"/>
+                                <rect x="350" y="500" width="20" height="20"/>
+                                <rect x="230" y="550" width="20" height="20"/>
+                                <rect x="270" y="550" width="20" height="20"/>
+                                <rect x="350" y="550" width="20" height="20"/>
+                                <rect x="1080" y="540" width="20" height="20"/>
+                                <rect x="1120" y="540" width="20" height="20"/>
+                                <rect x="1160" y="540" width="20" height="20"/>
+                                <rect x="1080" y="590" width="20" height="20"/>
+                                <rect x="1200" y="590" width="20" height="20"/>
+                                <rect x="1430" y="500" width="20" height="20"/>
+                                <rect x="1470" y="500" width="20" height="20"/>
+                                <rect x="1510" y="500" width="20" height="20"/>
+                            </g>
+                            
+                            <!-- Foreground ground -->
+                            <rect x="0" y="780" width="1920" height="20" fill="#0a0a0a"/>
+                        </svg>
+                    </div>
+                    <div class="scene-layer layer-particles"></div>
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-grid"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-tagline" data-reveal>
+                <span class="tagline-line"></span>
+                <span class="tagline-text">از سال ۱۳۸۲ — کیفیت بی‌نظیر</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line"><span class="title-word">پیشرو در تولید</span></span>
+                <span class="title-line"><span class="title-word title-accent">سیمان</span> <span class="title-word">و</span></span>
+                <span class="title-line"><span class="title-word">مصالح ساختمانی</span></span>
+            </h1>
+
+            <p class="hero-subtitle" data-reveal>
+                بیش از ۲۰ سال تجربه در تولید و تامین انواع سیمان برای پروژه‌های عمرانی، صنعتی و ساختمانی در سراسر کشور
+            </p>
+
+            <div class="hero-cta" data-reveal>
+                <a href="#products" class="btn btn-primary">
+                    <span class="btn-text">مشاهده محصولات</span>
+                    <span class="btn-icon"><i class="fas fa-arrow-left"></i></span>
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <span class="btn-text">دریافت کاتالوگ</span>
+                    <span class="btn-icon"><i class="fas fa-download"></i></span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item" data-reveal>
+                    <div class="stat-number" data-count="20">0</div>
+                    <span class="stat-plus">+</span>
+                    <div class="stat-label">سال سابقه</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item" data-reveal>
+                    <div class="stat-number" data-count="30">0</div>
+                    <div class="stat-label">محصول</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item" data-reveal>
+                    <div class="stat-number" data-count="500">0</div>
+                    <span class="stat-plus">+</span>
+                    <div class="stat-label">پروژه</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item" data-reveal>
+                    <div class="stat-number" data-count="1000">0</div>
+                    <span class="stat-plus">+</span>
+                    <div class="stat-label">مشتری</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>اسکرول کنید</span>
+            <div class="scroll-line"></div>
+        </div>
+
+        <div class="hero-side-info">
+            <div class="side-info-item">
+                <span class="side-info-label">ISO</span>
+                <span class="side-info-value">9001:2015</span>
+            </div>
+            <div class="side-info-item">
+                <span class="side-info-label">EST</span>
+                <span class="side-info-value">۱۳۸۲</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۱ / درباره ما</span>
+                <h2 class="section-title">
+                    <span class="title-block">داستان</span>
+                    <span class="title-block title-accent">سیمان پارس</span>
+                </h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-visual">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-main">
+                            <div class="image-placeholder image-factory-1">
+                                <div class="placeholder-content">
+                                    <i class="fas fa-industry"></i>
+                                    <span>کارخانه اصلی</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-image-secondary">
+                            <div class="image-placeholder image-factory-2">
+                                <div class="placeholder-content">
+                                    <i class="fas fa-cogs"></i>
+                                    <span>خط تولید</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-badge">
+                            <div class="badge-circle">
+                                <div class="badge-year">۱۳۸۲</div>
+                                <div class="badge-text">تاسیس</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <p class="about-lead">
+                        شرکت سیمان پارس با بیش از دو دهه تجربه، به عنوان یکی از پیشروترین تولیدکنندگان سیمان و مصالح ساختمانی در ایران شناخته می‌شود.
+                    </p>
+                    <p class="about-text">
+                        ما با بهره‌گیری از پیشرفته‌ترین تکنولوژی‌های روز دنیا و کادری متخصص و مجرب، انواع سیمان‌های صنعتی، ساختمانی و تخصصی را با بالاترین استانداردهای بین‌المللی تولید می‌کنیم. تعهد ما به کیفیت، نوآوری و رضایت مشتری، ما را به انتخاب اول صدها پروژه عمرانی بزرگ کشور تبدیل کرده است.
+                    </p>
+
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-award"></i></div>
+                            <div class="feature-content">
+                                <h4>کیفیت برتر</h4>
+                                <p>مطابق با استانداردهای ISO و ملی ایران</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                            <div class="feature-content">
+                                <h4>سازگار با محیط زیست</h4>
+                                <p>کاهش ۴۰٪ انتشار گازهای گلخانه‌ای</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+                            <div class="feature-content">
+                                <h4>تحویل سریع</h4>
+                                <p>توزیع در سراسر کشور با ناوگان اختصاصی</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                            <div class="feature-content">
+                                <h4>تحقیق و توسعه</h4>
+                                <p>آزمایشگاه مجهز و تیم تحقیقاتی متخصص</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline-wrapper">
+                <h3 class="timeline-title">مسیر افتخارآفرینی ما</h3>
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    <div class="timeline-item" data-year="۱۳۸۲">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">۱۳۸۲</span>
+                            <h4>تاسیس شرکت</h4>
+                            <p>آغاز فعالیت با ظرفیت تولید ۲۰۰ هزار تن در سال</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-year="۱۳۸۷">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">۱۳۸۷</span>
+                            <h4>توسعه خط تولید</h4>
+                            <p>افزایش ظرفیت تولید و راه‌اندازی خط دوم</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-year="۱۳۹۲">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">۱۳۹۲</span>
+                            <h4>دریافت گواهینامه ISO</h4>
+                            <p>کسب استانداردهای بین‌المللی مدیریت کیفیت</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-year="۱۳۹۷">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">۱۳۹۷</span>
+                            <h4>صادرات بین‌المللی</h4>
+                            <p>آغاز صادرات به کشورهای همسایه و منطقه</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-year="۱۴۰۲">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">۱۴۰۲</span>
+                            <h4>کارخانه هوشمند</h4>
+                            <p>اتوماسیون کامل و ورود به عصر صنعت ۴.۰</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۲ / محصولات</span>
+                <h2 class="section-title">
+                    <span class="title-block">سبد</span>
+                    <span class="title-block title-accent">محصولات ما</span>
+                </h2>
+                <p class="section-desc">
+                    بیش از ۳۰ نوع محصول متنوع برای تمامی نیازهای صنعتی، ساختمانی و عمرانی
+                </p>
+            </div>
+
+            <div class="products-filter" id="productsFilter">
+                <button class="filter-btn active" data-filter="all">همه محصولات</button>
+                <button class="filter-btn" data-filter="portland">سیمان پرتلند</button>
+                <button class="filter-btn" data-filter="special">سیمان تخصصی</button>
+                <button class="filter-btn" data-filter="additive">افزودنی‌ها</button>
+                <button class="filter-btn" data-filter="material">مصالح</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۳ / پروژه‌ها</span>
+                <h2 class="section-title">
+                    <span class="title-block">پروژه‌های</span>
+                    <span class="title-block title-accent">شاخص ما</span>
+                </h2>
+                <p class="section-desc">
+                    افتخار همکاری با بزرگ‌ترین پروژه‌های عمرانی، صنعتی و ساختمانی کشور
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card project-large" data-category="bridge">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-bridge">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <defs>
+                                    <linearGradient id="bridgeGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#ff6b1a" stop-opacity="0.3"/>
+                                        <stop offset="100%" stop-color="#0a0a0a"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#bridgeGrad)"/>
+                                <path d="M0,200 Q100,120 200,150 T400,180 L400,300 L0,300 Z" fill="#1a1a1a" opacity="0.8"/>
+                                <line x1="50" y1="170" x2="50" y2="250" stroke="#ff6b1a" stroke-width="3"/>
+                                <line x1="150" y1="140" x2="150" y2="230" stroke="#ff6b1a" stroke-width="3"/>
+                                <line x1="250" y1="155" x2="250" y2="240" stroke="#ff6b1a" stroke-width="3"/>
+                                <line x1="350" y1="175" x2="350" y2="255" stroke="#ff6b1a" stroke-width="3"/>
+                                <path d="M0,200 Q100,120 200,150 T400,180" stroke="#fff" stroke-width="2" fill="none" opacity="0.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">پل و راه</span>
+                        <h3>پل کابلی شهید کلانتری</h3>
+                        <p>بزرگ‌ترین پل کابلی شمال غرب کشور با مصرف ۱۲ هزار تن سیمان ویژه</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> آذربایجان شرقی</span>
+                            <span><i class="fas fa-calendar"></i> ۱۴۰۱</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="tower">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-tower">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <defs>
+                                    <linearGradient id="towerGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2a1810"/>
+                                        <stop offset="100%" stop-color="#0a0a0a"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#towerGrad)"/>
+                                <rect x="150" y="50" width="100" height="220" fill="#2a2a2a"/>
+                                <rect x="170" y="20" width="60" height="30" fill="#1a1a1a"/>
+                                <g fill="#ff6b1a" opacity="0.8">
+                                    <rect x="160" y="70" width="15" height="15"/>
+                                    <rect x="185" y="70" width="15" height="15"/>
+                                    <rect x="210" y="70" width="15" height="15"/>
+                                    <rect x="235" y="70" width="15" height="15"/>
+                                    <rect x="160" y="100" width="15" height="15"/>
+                                    <rect x="210" y="100" width="15" height="15"/>
+                                    <rect x="185" y="130" width="15" height="15"/>
+                                    <rect x="235" y="130" width="15" height="15"/>
+                                    <rect x="160" y="160" width="15" height="15"/>
+                                    <rect x="210" y="160" width="15" height="15"/>
+                                    <rect x="185" y="190" width="15" height="15"/>
+                                </g>
+                                <rect x="0" y="270" width="400" height="30" fill="#0a0a0a"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">برج</span>
+                        <h3>برج تجاری ونک</h3>
+                        <p>برج ۴۲ طبقه با کاربری اداری و تجاری</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> تهران</span>
+                            <span><i class="fas fa-calendar"></i> ۱۴۰۲</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="road">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-road">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <rect width="400" height="300" fill="#1a1a1a"/>
+                                <polygon points="0,300 150,150 250,150 400,300" fill="#2a2a2a"/>
+                                <polygon points="180,150 220,150 230,300 170,300" fill="#0a0a0a"/>
+                                <rect x="195" y="170" width="10" height="20" fill="#ff6b1a"/>
+                                <rect x="195" y="200" width="10" height="20" fill="#ff6b1a"/>
+                                <rect x="195" y="230" width="10" height="20" fill="#ff6b1a"/>
+                                <rect x="195" y="260" width="10" height="20" fill="#ff6b1a"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">آزادراه</span>
+                        <h3>آزادراه تهران-شمال</h3>
+                        <p>مرحله سوم آزادراه با ۳۲ کیلومتر طول</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> البرز</span>
+                            <span><i class="fas fa-calendar"></i> ۱۴۰۰</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="industrial">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-industrial">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <rect width="400" height="300" fill="#1a1a1a"/>
+                                <rect x="50" y="150" width="120" height="120" fill="#2a2a2a"/>
+                                <rect x="180" y="100" width="100" height="170" fill="#2a2a2a"/>
+                                <rect x="290" y="130" width="80" height="140" fill="#2a2a2a"/>
+                                <rect x="70" y="80" width="30" height="80" fill="#2a2a2a"/>
+                                <rect x="110" y="100" width="25" height="60" fill="#2a2a2a"/>
+                                <circle cx="85" cy="75" r="5" fill="#ff6b1a"/>
+                                <circle cx="122" cy="95" r="4" fill="#ff6b1a"/>
+                                <g fill="#ff6b1a" opacity="0.7">
+                                    <rect x="60" y="170" width="10" height="10"/>
+                                    <rect x="80" y="170" width="10" height="10"/>
+                                    <rect x="100" y="170" width="10" height="10"/>
+                                    <rect x="200" y="130" width="10" height="10"/>
+                                    <rect x="220" y="130" width="10" height="10"/>
+                                    <rect x="240" y="130" width="10" height="10"/>
+                                    <rect x="300" y="160" width="10" height="10"/>
+                                    <rect x="320" y="160" width="10" height="10"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">صنعتی</span>
+                        <h3>مجتمع پتروشیمی پارس</h3>
+                        <p>سازه‌های صنعتی مقاوم در برابر مواد شیمیایی</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> عسلویه</span>
+                            <span><i class="fas fa-calendar"></i> ۱۳۹۹</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card project-large" data-category="residential">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-residential">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <defs>
+                                    <linearGradient id="resGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#2a1810"/>
+                                        <stop offset="100%" stop-color="#0a0a0a"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="400" height="300" fill="url(#resGrad)"/>
+                                <rect x="30" y="80" width="80" height="200" fill="#2a2a2a"/>
+                                <rect x="130" y="50" width="90" height="230" fill="#2a2a2a"/>
+                                <rect x="240" y="100" width="70" height="180" fill="#2a2a2a"/>
+                                <rect x="330" y="120" width="60" height="160" fill="#2a2a2a"/>
+                                <g fill="#ff6b1a" opacity="0.7">
+                                    <rect x="40" y="100" width="10" height="15"/>
+                                    <rect x="60" y="100" width="10" height="15"/>
+                                    <rect x="80" y="100" width="10" height="15"/>
+                                    <rect x="40" y="130" width="10" height="15"/>
+                                    <rect x="80" y="130" width="10" height="15"/>
+                                    <rect x="40" y="160" width="10" height="15"/>
+                                    <rect x="60" y="160" width="10" height="15"/>
+                                    <rect x="140" y="70" width="10" height="15"/>
+                                    <rect x="170" y="70" width="10" height="15"/>
+                                    <rect x="200" y="70" width="10" height="15"/>
+                                    <rect x="140" y="100" width="10" height="15"/>
+                                    <rect x="200" y="100" width="10" height="15"/>
+                                    <rect x="170" y="130" width="10" height="15"/>
+                                    <rect x="140" y="160" width="10" height="15"/>
+                                    <rect x="200" y="160" width="10" height="15"/>
+                                    <rect x="250" y="120" width="10" height="15"/>
+                                    <rect x="280" y="120" width="10" height="15"/>
+                                    <rect x="250" y="150" width="10" height="15"/>
+                                    <rect x="280" y="150" width="10" height="15"/>
+                                    <rect x="340" y="140" width="10" height="15"/>
+                                    <rect x="370" y="140" width="10" height="15"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">مسکونی</span>
+                        <h3>شهرک مسکونی چیتگر</h3>
+                        <p>مجموعه‌ای از ۱۲ بلوک مسکونی لوکس با ۸۰۰ واحد</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> تهران</span>
+                            <span><i class="fas fa-calendar"></i> ۱۴۰۲</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="dam">
+                    <div class="project-image">
+                        <div class="project-placeholder bg-dam">
+                            <svg viewBox="0 0 400 300" class="project-svg">
+                                <rect width="400" height="300" fill="#1a1a1a"/>
+                                <path d="M0,150 L100,150 L120,250 L280,250 L300,150 L400,150 L400,300 L0,300 Z" fill="#2a2a2a"/>
+                                <path d="M0,150 L100,150 L120,200 L280,200 L300,150 L400,150 L400,100 L0,100 Z" fill="#0a3a5a" opacity="0.4"/>
+                                <g stroke="#ff6b1a" stroke-width="2" opacity="0.6">
+                                    <line x1="130" y1="210" x2="270" y2="210"/>
+                                    <line x1="140" y1="220" x2="260" y2="220"/>
+                                    <line x1="150" y1="230" x2="250" y2="230"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">سد و آبی</span>
+                        <h3>سد کرخه</h3>
+                        <p>پروژه سد سازی بزرگ با سیمان ضد سولفات</p>
+                        <div class="project-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> خوزستان</span>
+                            <span><i class="fas fa-calendar"></i> ۱۳۹۸</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factory Section -->
+    <section class="factory" id="factory">
+        <div class="factory-bg-effect"></div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۴ / فرآیند تولید</span>
+                <h2 class="section-title">
+                    <span class="title-block">از خاک تا</span>
+                    <span class="title-block title-accent">سیمان</span>
+                </h2>
+                <p class="section-desc">
+                    سفری در دل کارخانه پیشرفته ما، جایی که علم و تکنولوژی به هم می‌رسند
+                </p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="process-track"></div>
+                <div class="process-step" data-step="01">
+                    <div class="step-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="step-number">۰۱</div>
+                    <h3>استخراج مواد اولیه</h3>
+                    <p>استخراج سنگ آهک و خاک رس از معادن اختصاصی با تجهیزات پیشرفته</p>
+                    <div class="step-progress"></div>
+                </div>
+                <div class="process-step" data-step="02">
+                    <div class="step-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="step-number">۰۲</div>
+                    <h3>خردایش و آسیاب</h3>
+                    <p>خرد کردن مواد اولیه و آسیاب کردن آن‌ها تا رسیدن به اندازه مناسب</p>
+                    <div class="step-progress"></div>
+                </div>
+                <div class="process-step" data-step="03">
+                    <div class="step-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="step-number">۰۳</div>
+                    <h3>کوره پخت</h3>
+                    <p>پخت مواد در دمای ۱۴۵۰ درجه سانتی‌گراد و تولید کلینکر</p>
+                    <div class="step-progress"></div>
+                </div>
+                <div class="process-step" data-step="04">
+                    <div class="step-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="step-number">۰۴</div>
+                    <h3>کنترل کیفیت</h3>
+                    <p>آزمایش‌های دقیق در آزمایشگاه مجهز و کنترل کیفیت لحظه‌ای</p>
+                    <div class="step-progress"></div>
+                </div>
+                <div class="process-step" data-step="05">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="step-number">۰۵</div>
+                    <h3>بسته‌بندی</h3>
+                    <p>بسته‌بندی محصول نهایی در کیسه‌ها یا حمل به صورت فله</p>
+                    <div class="step-progress"></div>
+                </div>
+                <div class="process-step" data-step="06">
+                    <div class="step-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="step-number">۰۶</div>
+                    <h3>حمل و توزیع</h3>
+                    <p>ارسال محصول به سراسر کشور با ناوگان اختصاصی حمل و نقل</p>
+                    <div class="step-progress"></div>
+                </div>
+            </div>
+
+            <div class="factory-stats">
+                <div class="factory-stat">
+                    <div class="factory-stat-value" data-count="2500">0</div>
+                    <div class="factory-stat-label">تن تولید روزانه</div>
+                </div>
+                <div class="factory-stat">
+                    <div class="factory-stat-value" data-count="350">0</div>
+                    <div class="factory-stat-label">پرسنل متخصص</div>
+                </div>
+                <div class="factory-stat">
+                    <div class="factory-stat-value" data-count="15">0</div>
+                    <div class="factory-stat-label">هکتار وسعت</div>
+                </div>
+                <div class="factory-stat">
+                    <div class="factory-stat-value" data-count="99">0</div>
+                    <div class="factory-stat-suffix">%</div>
+                    <div class="factory-stat-label">دقت کیفیت</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates" id="certificates">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۵ / گواهینامه‌ها</span>
+                <h2 class="section-title">
+                    <span class="title-block">افتخارات و</span>
+                    <span class="title-block title-accent">گواهینامه‌ها</span>
+                </h2>
+                <p class="section-desc">
+                    تعهد ما به کیفیت با کسب معتبرترین گواهینامه‌های ملی و بین‌المللی
+                </p>
+            </div>
+
+            <div class="certificates-grid">
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>ISO 9001:2015</h3>
+                    <p>سیستم مدیریت کیفیت</p>
+                    <span class="cert-year">۱۳۹۲</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>ISO 14001</h3>
+                    <p>مدیریت محیط زیست</p>
+                    <span class="cert-year">۱۳۹۴</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>OHSAS 18001</h3>
+                    <p>ایمنی و بهداشت شغلی</p>
+                    <span class="cert-year">۱۳۹۵</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>استاندارد ملی</h3>
+                    <p>سازمان ملی استاندارد ایران</p>
+                    <span class="cert-year">۱۳۸۵</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3>صادرکننده نمونه</h3>
+                    <p>وزارت صمت کشور</p>
+                    <span class="cert-year">۱۴۰۰</span>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-glow"></div>
+                    <div class="cert-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>واحد نمونه صنعتی</h3>
+                    <p>سازمان صنایع و معادن</p>
+                    <span class="cert-year">۱۴۰۱</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">۰۶ / نظرات مشتریان</span>
+                <h2 class="section-title">
+                    <span class="title-block">صدای</span>
+                    <span class="title-block title-accent">مشتریان ما</span>
+                </h2>
+            </div>
+
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        همکاری با شرکت سیمان پارس تجربه‌ای فوق‌العاده بود. کیفیت محصولات و تعهد آن‌ها به تحویل به موقع، باعث شد پروژه برج تجاری ما در زمان مقرر به اتمام برسد.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م.ر</div>
+                        <div class="author-info">
+                            <h4>مهندس محمد رضایی</h4>
+                            <span>مدیرعامل شرکت ساختمانی البرز</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        برای پروژه‌های زیربنایی و سدسازی، سیمان ضد سولفات پارس بهترین انتخاب ماست. مقاومت بالا و کیفیت یکنواخت آن واقعاً قابل ستایش است.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س.ا</div>
+                        <div class="author-info">
+                            <h4>دکتر سعید احمدی</h4>
+                            <span>مدیر پروژه‌های عمرانی پارسیان</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        بیش از ۱۰ سال است که با سیمان پارس همکاری می‌کنیم. خدمات پشتیبانی فنی و کیفیت محصولات، آن‌ها را به شریک تجاری اصلی ما تبدیل کرده است.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ز.ک</div>
+                        <div class="author-info">
+                            <h4>زهرا کریمی</h4>
+                            <span>مدیر خرید گروه ساختمانی پایدار</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        تنوع محصولات و امکان دریافت مشاوره فنی تخصصی، سیمان پارس را از سایر تولیدکنندگان متمایز می‌کند. آن‌ها واقعاً به موفقیت پروژه‌های ما اهمیت می‌دهند.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ع.م</div>
+                        <div class="author-info">
+                            <h4>علی مرادی</h4>
+                            <span>پیمانکار ارشد پروژه‌های عمرانی</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-nav">
+                <button class="testimonial-btn" id="testPrev"><i class="fas fa-chevron-right"></i></button>
+                <div class="testimonial-dots" id="testimonialDots"></div>
+                <button class="testimonial-btn" id="testNext"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-number">۰۷ / تماس با ما</span>
+                    <h2 class="section-title">
+                        <span class="title-block">با ما</span>
+                        <span class="title-block title-accent">در تماس باشید</span>
+                    </h2>
+                    <p class="contact-desc">
+                        برای دریافت مشاوره رایگان، استعلام قیمت یا هرگونه سوال درباره محصولات ما، با کارشناسان ما در ارتباط باشید.
+                    </p>
+
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-text">
+                                <span class="contact-label">تلفن</span>
+                                <span class="contact-value">۰۲۱-۸۸۷۷۶۶۵۵</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-text">
+                                <span class="contact-label">ایمیل</span>
+                                <span class="contact-value">info@parscement.ir</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                            <div class="contact-text">
+                                <span class="contact-label">آدرس</span>
+                                <span class="contact-value">تهران، خیابان ولیعصر، برج پارس، طبقه ۱۵</span>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contact-text">
+                                <span class="contact-label">ساعات کاری</span>
+                                <span class="contact-value">شنبه تا چهارشنبه ۸:۰۰ تا ۱۷:۰۰</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <h3>درخواست مشاوره</h3>
+                        <div class="form-group">
+                            <input type="text" id="name" required>
+                            <label for="name">نام و نام خانوادگی</label>
+                            <span class="form-line"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" required>
+                            <label for="phone">شماره تماس</label>
+                            <span class="form-line"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="company">
+                            <label for="company">نام شرکت</label>
+                            <span class="form-line"></span>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="4" required></textarea>
+                            <label for="message">پیام شما</label>
+                            <span class="form-line"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit">
+                            <span class="btn-text">ارسال درخواست</span>
+                            <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 40 40" fill="none">
+                                <path d="M20 2L36 11V29L20 38L4 29V11L20 2Z" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 12L28 17V25L20 30L12 25V17L20 12Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-name">سیمان پارس</span>
+                            <span class="logo-sub">PARS CEMENT</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">
+                        پیشرو در تولید سیمان و مصالح ساختمانی با بیش از ۲۰ سال سابقه درخشان در صنعت
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>لینک‌های سریع</h4>
+                    <ul>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#products">محصولات</a></li>
+                        <li><a href="#projects">پروژه‌ها</a></li>
+                        <li><a href="#certificates">گواهینامه‌ها</a></li>
+                        <li><a href="#contact">تماس با ما</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>محصولات</h4>
+                    <ul>
+                        <li><a href="#">سیمان پرتلند تیپ ۱</a></li>
+                        <li><a href="#">سیمان پرتلند تیپ ۲</a></li>
+                        <li><a href="#">سیمان پرتلند تیپ ۵</a></li>
+                        <li><a href="#">سیمان سفید</a></li>
+                        <li><a href="#">سیمان ضد سولفات</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>اطلاعات تماس</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-phone"></i> ۰۲۱-۸۸۷۷۶۶۵۵</li>
+                        <li><i class="fas fa-envelope"></i> info@parscement.ir</li>
+                        <li><i class="fas fa-location-dot"></i> تهران، خیابان ولیعصر، برج پارس</li>
+                        <li><i class="fas fa-clock"></i> شنبه تا چهارشنبه ۸-۱۷</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© ۱۴۰۳ تمامی حقوق برای شرکت سیمان پارس محفوظ است.</p>
+                <p>طراحی و توسعه با <i class="fas fa-heart" style="color: var(--accent);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script>
+/* ============================================
+   PARS CEMENT - INTERACTIVE SCRIPTS
+   ============================================ */
+
+// Persian Number Helper
+const toPersianNum = (num) => {
+    const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return num.toString().replace(/[0-9]/g, d => persianDigits[d]);
+};
+
+// ============= LOADER =============
+window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    const progressBar = document.getElementById('loaderProgress');
+    const percentText = document.getElementById('loaderPercent');
+    let progress = 0;
+    
+    const interval = setInterval(() => {
+        progress += Math.random() * 15 + 5;
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                document.body.style.overflow = '';
+                initAnimations();
+            }, 500);
+        }
+        progressBar.style.width = progress + '%';
+        percentText.textContent = toPersianNum(Math.floor(progress)) + '٪';
+    }, 150);
+});
+
+document.body.style.overflow = 'hidden';
+
+// ============= CUSTOM CURSOR =============
+const cursor = document.getElementById('cursor');
+const cursorFollower = document.getElementById('cursorFollower');
+let mouseX = 0, mouseY = 0;
+let followerX = 0, followerY = 0;
+
+if (window.innerWidth > 968) {
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursor.style.left = mouseX + 'px';
+        cursor.style.top = mouseY + 'px';
+    });
+
+    const animateFollower = () => {
+        followerX += (mouseX - followerX) * 0.15;
+        followerY += (mouseY - followerY) * 0.15;
+        cursorFollower.style.left = followerX + 'px';
+        cursorFollower.style.top = followerY + 'px';
+        requestAnimationFrame(animateFollower);
+    };
+    animateFollower();
+
+    // Cursor hover effects
+    document.querySelectorAll('a, button, .product-card, .project-card, .cert-card, .nav-link').forEach(el => {
+        el.addEventListener('mouseenter', () => cursorFollower.classList.add('active'));
+        el.addEventListener('mouseleave', () => cursorFollower.classList.remove('active'));
+    });
+}
+
+// ============= NAVIGATION =============
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+const navLinks = document.querySelectorAll('.nav-link');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+
+    // Scroll progress bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    scrollProgress.style.width = (window.scrollY / docHeight * 100) + '%';
+
+    // Active section detection
+    const sections = document.querySelectorAll('section[id]');
+    let current = '';
+    sections.forEach(section => {
+        const top = section.offsetTop - 150;
+        if (window.scrollY >= top) current = section.id;
+    });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+});
+
+navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+    });
+});
+
+// ============= PRODUCTS DATA =============
+const productsData = [
+    { name: 'سیمان پرتلند تیپ ۱', type: 'سیمان پرتلند', desc: 'مناسب برای ساخت و ساز عمومی و کاربردهای رایج ساختمانی', icon: 'fa-cube', strength: 4, category: 'portland', badge: 'پرفروش' },
+    { name: 'سیمان پرتلند تیپ ۲', type: 'سیمان پرتلند', desc: 'مقاومت متوسط در برابر سولفات‌ها برای پروژه‌های زیربنایی', icon: 'fa-cubes', strength: 4, category: 'portland' },
+    { name: 'سیمان پرتلند تیپ ۳', type: 'سیمان پرتلند', desc: 'زود سخت‌شونده با مقاومت اولیه بالا برای پروژه‌های فوری', icon: 'fa-bolt', strength: 5, category: 'portland' },
+    { name: 'سیمان پرتلند تیپ ۴', type: 'سیمان پرتلند', desc: 'حرارت هیدراتاسیون کم برای سازه‌های حجیم بتنی', icon: 'fa-temperature-low', strength: 4, category: 'portland' },
+    { name: 'سیمان پرتلند تیپ ۵', type: 'سیمان پرتلند', desc: 'مقاومت بالا در برابر حمله سولفات‌ها در محیط‌های خورنده', icon: 'fa-shield-halved', strength: 5, category: 'portland', badge: 'ویژه' },
+    { name: 'سیمان سفید', type: 'سیمان تخصصی', desc: 'سیمان سفید درجه یک برای کاربردهای دکوراتیو و معماری', icon: 'fa-circle', strength: 4, category: 'special' },
+    { name: 'سیمان بنایی', type: 'سیمان ساختمانی', desc: 'مخصوص ملات‌سازی و کارهای بنایی با کارایی عالی', icon: 'fa-trowel-bricks', strength: 3, category: 'material' },
+    { name: 'سیمان ضد سولفات', type: 'سیمان تخصصی', desc: 'مقاوم در برابر حملات شیمیایی و سولفات‌ها', icon: 'fa-flask-vial', strength: 5, category: 'special' },
+    { name: 'سیمان پوزولانی', type: 'سیمان تخصصی', desc: 'حاوی مواد پوزولانی برای کاهش حرارت و افزایش دوام', icon: 'fa-mountain', strength: 4, category: 'special' },
+    { name: 'سیمان آمیخته', type: 'سیمان تخصصی', desc: 'ترکیب پرتلند با سرباره برای کاربردهای ویژه', icon: 'fa-layer-group', strength: 4, category: 'special' },
+    { name: 'سیمان حفاری', type: 'سیمان صنعتی', desc: 'مخصوص حفاری چاه‌های نفت و گاز با مقاومت دما بالا', icon: 'fa-oil-well', strength: 5, category: 'special', badge: 'صنعتی' },
+    { name: 'سیمان مقاوم در برابر یخبندان', type: 'سیمان تخصصی', desc: 'برای استفاده در مناطق سردسیر با چرخه یخ زدن', icon: 'fa-snowflake', strength: 4, category: 'special' },
+    { name: 'سیمان زود گیر', type: 'سیمان تخصصی', desc: 'گیرش سریع برای کاربردهای اضطراری و تعمیراتی', icon: 'fa-stopwatch', strength: 4, category: 'special' },
+    { name: 'سیمان رنگی', type: 'سیمان تخصصی', desc: 'سیمان رنگی متنوع برای کاربردهای معماری و دکوراتیو', icon: 'fa-palette', strength: 3, category: 'special' },
+    { name: 'سیمان آب‌بند', type: 'سیمان تخصصی', desc: 'ضد آب با خاصیت آب‌بندی عالی برای استخر و فونداسیون', icon: 'fa-droplet-slash', strength: 5, category: 'special' },
+    { name: 'سیمان پرمقاومت', type: 'سیمان تخصصی', desc: 'مقاومت فشاری فوق‌العاده بالا برای سازه‌های مهم', icon: 'fa-dumbbell', strength: 5, category: 'special', badge: 'قوی' },
+    { name: 'سیمان معماری', type: 'سیمان تخصصی', desc: 'برای نمای ساختمان و کارهای هنری و معماری', icon: 'fa-building', strength: 3, category: 'special' },
+    { name: 'سیمان دیرگیر', type: 'سیمان تخصصی', desc: 'زمان گیرش طولانی برای حمل و نقل‌های دور', icon: 'fa-hourglass-half', strength: 4, category: 'special' },
+    { name: 'گچ ساختمانی', type: 'مصالح ساختمانی', desc: 'گچ مرغوب برای سفیدکاری و کارهای ساختمانی', icon: 'fa-cube', strength: 3, category: 'material' },
+    { name: 'گچ پلاستر', type: 'مصالح ساختمانی', desc: 'گچ پلاستر مخصوص نازک‌کاری و تزیینات داخلی', icon: 'fa-paint-roller', strength: 3, category: 'material' },
+    { name: 'آهک هیدراته', type: 'مصالح ساختمانی', desc: 'آهک پودری خشک برای ملات‌سازی و خاکریزی', icon: 'fa-mortar-pestle', strength: 3, category: 'material' },
+    { name: 'ماسه شسته', type: 'مصالح ساختمانی', desc: 'ماسه شسته با دانه‌بندی استاندارد برای بتن‌سازی', icon: 'fa-water', strength: 3, category: 'material' },
+    { name: 'شن ساختمانی', type: 'مصالح ساختمانی', desc: 'شن نخودی و بادامی مخصوص ساخت بتن', icon: 'fa-mountain-sun', strength: 3, category: 'material' },
+    { name: 'پودر سنگ', type: 'مصالح ساختمانی', desc: 'پودر سنگ آهکی برای کارهای ساختمانی و صنعتی', icon: 'fa-circle-dot', strength: 2, category: 'material' },
+    { name: 'افزودنی روان‌ساز', type: 'افزودنی', desc: 'افزایش کارایی بتن و کاهش نسبت آب به سیمان', icon: 'fa-flask', strength: 4, category: 'additive' },
+    { name: 'افزودنی فوق روان‌ساز', type: 'افزودنی', desc: 'فوق روان‌ساز نسل جدید برای بتن‌های با مقاومت بالا', icon: 'fa-vial', strength: 5, category: 'additive', badge: 'پیشرفته' },
+    { name: 'افزودنی ضد یخ', type: 'افزودنی', desc: 'افزودنی ضد یخ برای بتن‌ریزی در فصول سرد', icon: 'fa-snowflake', strength: 4, category: 'additive' },
+    { name: 'افزودنی آب‌بند', type: 'افزودنی', desc: 'افزودنی آب‌بند کننده بتن برای فضاهای مرطوب', icon: 'fa-shield', strength: 4, category: 'additive' },
+    { name: 'افزودنی زودگیر', type: 'افزودنی', desc: 'تسریع کننده گیرش بتن برای کاربردهای فوری', icon: 'fa-forward-fast', strength: 4, category: 'additive' },
+    { name: 'الیاف بتن', type: 'افزودنی', desc: 'الیاف پلی‌پروپیلن برای جلوگیری از ترک‌خوردگی بتن', icon: 'fa-network-wired', strength: 4, category: 'additive' }
+];
+
+// Render Products
+function renderProducts(filter = 'all') {
+    const grid = document.getElementById('productsGrid');
+    const filtered = filter === 'all' ? productsData : productsData.filter(p => p.category === filter);
+    
+    grid.innerHTML = filtered.map((product, index) => `
+        <div class="product-card" data-category="${product.category}" style="animation-delay: ${index * 0.05}s">
+            <div class="product-image">
+                ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                <div class="product-icon-wrapper">
+                    <i class="fas ${product.icon}"></i>
+                </div>
+            </div>
+            <div class="product-info">
+                <div class="product-type">${product.type}</div>
+                <h3>${product.name}</h3>
+                <p>${product.desc}</p>
+                <div class="product-action">
+                    <a href="#contact">
+                        مشاهده جزئیات
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <div class="product-strength">
+                        <span>مقاومت</span>
+                        <div class="strength-dots">
+                            ${[1,2,3,4,5].map(i => `<div class="strength-dot ${i <= product.strength ? 'active' : ''}"></div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // Re-attach cursor effects
+    if (window.innerWidth > 968) {
+        grid.querySelectorAll('.product-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursorFollower.classList.add('active'));
+            el.addEventListener('mouseleave', () => cursorFollower.classList.remove('active'));
+        });
+    }
+}
+
+renderProducts();
+
+// Product Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+    });
+});
+
+// ============= TESTIMONIALS SLIDER =============
+const testimonials = document.querySelectorAll('.testimonial-card');
+const dotsContainer = document.getElementById('testimonialDots');
+let currentTestimonial = 0;
+
+testimonials.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'testimonial-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => showTestimonial(i));
+    dotsContainer.appendChild(dot);
+});
+
+function showTestimonial(index) {
+    testimonials[currentTestimonial].classList.remove('active');
+    document.querySelectorAll('.testimonial-dot')[currentTestimonial].classList.remove('active');
+    currentTestimonial = index;
+    testimonials[currentTestimonial].classList.add('active');
+    document.querySelectorAll('.testimonial-dot')[currentTestimonial].classList.add('active');
+}
+
+document.getElementById('testNext').addEventListener('click', () => {
+    showTestimonial((currentTestimonial + 1) % testimonials.length);
+});
+
+document.getElementById('testPrev').addEventListener('click', () => {
+    showTestimonial((currentTestimonial - 1 + testimonials.length) % testimonials.length);
+});
+
+// Auto rotate testimonials
+setInterval(() => {
+    showTestimonial((currentTestimonial + 1) % testimonials.length);
+}, 6000);
+
+// ============= CONTACT FORM =============
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    const originalText = btn.querySelector('.btn-text').textContent;
+    btn.querySelector('.btn-text').textContent = 'در حال ارسال...';
+    btn.querySelector('.btn-icon i').className = 'fas fa-spinner fa-spin';
+    
+    setTimeout(() => {
+        btn.querySelector('.btn-text').textContent = 'ارسال شد!';
+        btn.querySelector('.btn-icon i').className = 'fas fa-check';
+        e.target.reset();
+        setTimeout(() => {
+            btn.querySelector('.btn-text').textContent = originalText;
+            btn.querySelector('.btn-icon i').className = 'fas fa-paper-plane';
+        }, 2000);
+    }, 1500);
+});
+
+// ============= GSAP ANIMATIONS =============
+function initAnimations() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance animations
+    const heroTl = gsap.timeline({ delay: 0.3 });
+    heroTl
+        .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+        .to('.title-word', { y: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, '-=0.4')
+        .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.8')
+        .to('.hero-cta', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+        .to('.stat-item', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, '-=0.4');
+
+    // Animated Counters
+    document.querySelectorAll('[data-count]').forEach(el => {
+        const target = +el.dataset.count;
+        ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            once: true,
+            onEnter: () => {
+                gsap.to({ val: 0 }, {
+                    val: target,
+                    duration: 2,
+                    ease: 'power2.out',
+                    onUpdate: function() {
+                        el.textContent = toPersianNum(Math.floor(this.targets()[0].val));
+                    }
+                });
+            }
+        });
+    });
+
+    // Section titles reveal
+    gsap.utils.toArray('.section-title .title-block').forEach((line, i) => {
+        const text = line.textContent;
+        line.innerHTML = `<span style="display:inline-block">${text}</span>`;
+        gsap.set(line.firstChild, { y: '110%' });
+        
+        ScrollTrigger.create({
+            trigger: line.closest('.section-header') || line,
+            start: 'top 80%',
+            onEnter: () => {
+                gsap.to(line.firstChild, {
+                    y: '0%',
+                    duration: 1.2,
+                    delay: i * 0.1,
+                    ease: 'expo.out'
+                });
+            }
+        });
+    });
+
+    // Section number fade
+    gsap.utils.toArray('.section-number').forEach(el => {
+        ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            onEnter: () => gsap.from(el, { opacity: 0, x: -30, duration: 0.8, ease: 'power3.out' })
+        });
+    });
+
+    // Section description
+    gsap.utils.toArray('.section-desc').forEach(el => {
+        ScrollTrigger.create({
+            trigger: el,
+            start: 'top 85%',
+            onEnter: () => gsap.from(el, { opacity: 0, y: 30, duration: 1, delay: 0.3, ease: 'power3.out' })
+        });
+    });
+
+    // About section
+    gsap.from('.about-image-main', {
+        scrollTrigger: { trigger: '.about-grid', start: 'top 70%' },
+        opacity: 0,
+        scale: 0.9,
+        duration: 1.2,
+        ease: 'expo.out'
+    });
+    
+    gsap.from('.about-image-secondary', {
+        scrollTrigger: { trigger: '.about-grid', start: 'top 70%' },
+        opacity: 0,
+        x: -60,
+        duration: 1.2,
+        delay: 0.3,
+        ease: 'expo.out'
+    });
+
+    gsap.from('.about-badge', {
+        scrollTrigger: { trigger: '.about-grid', start: 'top 70%' },
+        opacity: 0,
+        scale: 0,
+        duration: 1,
+        delay: 0.6,
+        ease: 'back.out(1.7)'
+    });
+
+    gsap.from('.about-lead, .about-text', {
+        scrollTrigger: { trigger: '.about-content', start: 'top 70%' },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: 'power3.out'
+    });
+
+    gsap.from('.feature-item', {
+        scrollTrigger: { trigger: '.about-features', start: 'top 80%' },
+        opacity: 0,
+        y: 30,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power3.out'
+    });
+
+    // Timeline
+    gsap.from('.timeline-item', {
+        scrollTrigger: { trigger: '.timeline', start: 'top 80%' },
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: 'power3.out'
+    });
+
+    // Products grid
+    ScrollTrigger.create({
+        trigger: '.products-grid',
+        start: 'top 80%',
+        onEnter: () => {
+            gsap.from('.product-card', {
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                stagger: 0.05,
+                ease: 'power3.out'
+            });
+        }
+    });
+
+    // Projects
+    gsap.from('.project-card', {
+        scrollTrigger: { trigger: '.projects-grid', start: 'top 75%' },
+        opacity: 0,
+        y: 60,
+        duration: 1,
+        stagger: 0.1,
+        ease: 'expo.out'
+    });
+
+    // Factory process steps
+    gsap.from('.process-step', {
+        scrollTrigger: { trigger: '.process-timeline', start: 'top 75%' },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'expo.out'
+    });
+
+    gsap.from('.factory-stat', {
+        scrollTrigger: { trigger: '.factory-stats', start: 'top 80%' },
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'back.out(1.4)'
+    });
+
+    // Certificates
+    gsap.from('.cert-card', {
+        scrollTrigger: { trigger: '.certificates-grid', start: 'top 75%' },
+        opacity: 0,
+        y: 50,
+        scale: 0.9,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'expo.out'
+    });
+
+    // Contact
+    gsap.from('.contact-item', {
+        scrollTrigger: { trigger: '.contact-items', start: 'top 80%' },
+        opacity: 0,
+        x: 40,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out'
+    });
+
+    gsap.from('.contact-form-wrapper', {
+        scrollTrigger: { trigger: '.contact-form-wrapper', start: 'top 80%' },
+        opacity: 0,
+        y: 40,
+        duration: 1,
+        ease: 'expo.out'
+    });
+
+    // Footer
+    gsap.from('.footer-top > *', {
+        scrollTrigger: { trigger: '.footer', start: 'top 85%' },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out'
+    });
+
+    // Parallax effects
+    gsap.to('.layer-smoke', {
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+        },
+        y: -100
+    });
+
+    gsap.to('.hero-content', {
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+        },
+        y: 100,
+        opacity: 0.5
+    });
+
+    // Floating elements
+    gsap.to('.factory-bg-effect', {
+        scrollTrigger: {
+            trigger: '.factory',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
+        },
+        y: 200,
+        rotation: 30
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                gsap.to(window, {
+                    duration: 1.2,
+                    scrollTo: { y: target, offsetY: 80 },
+                    ease: 'expo.out'
+                });
+            }
+        });
+    });
+}
+
+// Initialize Lenis smooth scroll
+if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        smoothTouch: false
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    // Integrate with GSAP ScrollTrigger
+    lenis.on('scroll', () => {
+        if (window.ScrollTrigger) ScrollTrigger.update();
+    });
+}
+
+// Tilt effect on product cards
+document.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.product-card, .cert-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x < 0 || x > rect.width || y < 0 || y > rect.height) {
+            card.style.transform = '';
+            return;
+        }
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (centerY - y) / 30;
+        const rotateY = (x - centerX) / 30;
+        // Only apply on hover - we use scale on actual hover via CSS
+        if (card.matches(':hover')) {
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        }
+    });
+});
+
+document.querySelectorAll('.product-card, .cert-card').forEach(card => {
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+    });
+});
+
+console.log('%c PARS CEMENT %c Premium Industrial Website ', 'background:#ff6b1a;color:#fff;padding:8px 12px;font-weight:bold;', 'background:#1a1a1a;color:#fff;padding:8px 12px;');
+
+</script>
+</body>
+</html>
